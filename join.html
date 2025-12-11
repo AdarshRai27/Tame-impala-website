@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tame Impala — Join</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{
+      background-color: #2e0854;
+      color: whitesmoke;
+      margin: 5%;
+      border: lightcoral solid 5px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .container { max-width:900px; margin:0 auto; }
+    .nav { text-align:center; margin:14px 0; }
+    .nav a { margin:6px; padding:8px 12px; background: violet; color:white; border-radius:6px; text-decoration:none; display:inline-block; }
+    h1 { color: darkorange; background-color: ivory; text-align:center; padding:15px; border-radius:8px; margin-bottom:10px; }
+    .card { background: rgba(255,255,255,0.95); padding:12px; border-radius:8px; margin-bottom:12px; color:#0b0120; }
+    label{display:block; margin-top:8px; color:#333;}
+    input, select, textarea { width:100%; padding:8px; margin-top:6px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; }
+    .btn { padding:8px 12px; background:#8C5E34; color:white; border:none; border-radius:6px; cursor:pointer; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="songs.html">Songs</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="join.html" style="font-weight:bold;">Join</a>
+    </div>
+
+    <h1>Join the Community</h1>
+
+    <div class="card" aria-labelledby="join-heading">
+      <h2 id="join-heading">Sign up for updates & socials</h2>
+
+      <form id="joinForm">
+        <label for="name">Full name</label>
+        <input id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="platform">Preferred social</label>
+        <select id="platform" name="platform">
+          <option>Instagram</option>
+          <option>X / Twitter</option>
+          <option>Facebook</option>
+          <option>Telegram</option>
+        </select>
+
+       
+        <button class="btn" type="submit">Join</button>
+        <button class="btn" type="button" id="exportBtn">Reset</button>
+      </form>
+
+      <div id="joinMsg" style="margin-top:10px; color:#444;"></div>
+    </div>
+
+    </div>
+
+  <script>
+    const form = document.getElementById('joinForm');
+    const msg = document.getElementById('joinMsg');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const platform = document.getElementById('platform').value;
+      const notes = document.getElementById('notes').value.trim();
+      const members = JSON.parse(localStorage.getItem('ti_members')||'[]');
+      members.push({name,email,platform,notes,joined:new Date().toISOString()});
+      localStorage.setItem('ti_members', JSON.stringify(members));
+      msg.textContent = `Thanks ${name}! You've been added to the demo list (stored locally).`;
+      form.reset();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const members = JSON.parse(localStorage.getItem('ti_members')||'[]');
+      if(!members.length) { alert('No members saved (demo).'); return; }
+      const keys = Object.keys(members[0]);
+      const rows = members.map(m => keys.map(k => '"' + String(m[k]||'').replace(/"/g,'""') + '"').join(','));
+      const csv = [keys.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'ti_members_demo.csv'; a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

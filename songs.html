@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tame Impala — Songs</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{
+      background-color: #2e0854;
+      color: whitesmoke;
+      margin: 5%;
+      border: lightcoral solid 5px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .container { max-width:900px; margin:0 auto; }
+    .nav { text-align:center; margin:14px 0; }
+    .nav a { margin:6px; padding:8px 12px; background: violet; color:white; border-radius:6px; text-decoration:none; display:inline-block; }
+    h1 { color: darkorange; background-color: ivory; text-align:center; padding:15px; border-radius:8px; margin-bottom:10px; }
+    h2 { color: ivory; text-align:center; margin:8px 0; }
+    .section { margin-top:12px; }
+    .card { background: rgba(255,255,255,0.95); padding:12px; border-radius:8px; margin-bottom:12px; color:#0b0120; }
+    .song { background:gainsboro; padding:12px; border-radius:6px; margin-bottom:12px; }
+    .spotify-btn { display:inline-block; padding:6px 12px; background:#1DB954; color:black; border-radius:6px; font-weight:bold; text-decoration:none; }
+    .releases { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+    .release { background:gainsboro; width:260px; border-radius:6px; padding:10px; text-align:left; }
+    .release img { width:100%; border-radius:6px; display:block; margin-bottom:8px; }
+    .release .title { font-weight:700; margin:0 0 6px 0; }
+    .release .type { color:#444; font-size:13px; margin-bottom:8px; }
+    @media (max-width:700px){ .release { width:100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="songs.html" style="font-weight:bold;">Songs</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="join.html">Join</a>
+    </div>
+
+    <h1>Tame Impala — Songs</h1>
+    <h2>Popular Tracks & Latest Releases</h2>
+
+    <div class="section card" aria-labelledby="latest-heading">
+      <h2 id="latest-heading" style="color:#2e0854; background:transparent;">Latest releases (demo)</h2>
+
+      <div class="releases">
+        <div class="release">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Slow_Rush_cover.jpg" alt="The Slow Rush cover (placeholder)">
+          <div class="title">The Slow Rush</div>
+          <div class="type">Album — 2020</div>
+          <a class="spotify-btn" target="_blank" rel="noopener" href="#">Open album on Spotify</a>
+        </div>
+
+        <div class="release">
+          <img src="https://source.unsplash.com/300x300/?synth,retro" alt="Currents cover placeholder">
+          <div class="title">Currents</div>
+          <div class="type">Album — 2015</div>
+          <a class="spotify-btn" target="_blank" rel="noopener" href="#">Open album on Spotify</a>
+        </div>
+
+        <div class="release">
+          <img src="https://source.unsplash.com/300x300/?single,cover" alt="Single cover placeholder">
+          <div class="title">Borderline (Single)</div>
+          <div class="type">Single — 2019/2020</div>
+          <a class="spotify-btn" target="_blank" rel="noopener" href="#">Open single on Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section card" aria-labelledby="popular-heading">
+      <h2 id="popular-heading">Popular tracks</h2>
+
+      <div class="song">
+        <h3>Let It Happen</h3>
+        <div>Album: Currents (2015)</div>
+        <a class="spotify-btn" target="_blank" href="https://open.spotify.com/track/7KXjTSCq5nL1LoYtL7XAwS">Open in Spotify</a>
+      </div>
+
+      <div class="song">
+        <h3>The Less I Know The Better</h3>
+        <div>Album: Currents (2015)</div>
+        <a class="spotify-btn" target="_blank" href="https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ">Open in Spotify</a>
+      </div>
+
+      <div class="song">
+        <h3>Borderline</h3>
+        <div>Album: The Slow Rush (2020)</div>
+        <a class="spotify-btn" target="_blank" href="https://open.spotify.com/track/6ne79L05x9g0j9IRJFh9zF">Open in Spotify</a>
+      </div>
+
+      <div class="song">
+        <h3>Feels Like We Only Go Backwards</h3>
+        <div>Album: Lonerism (2012)</div>
+        <a class="spotify-btn" target="_blank" href="https://open.spotify.com/track/0pqnGHJpmpxLKifKRmU6WP">Open in Spotify</a>
+      </div>
+
+      <div class="song">
+        <h3>One More Hour</h3>
+        <div>Album: The Slow Rush (2020)</div>
+        <a class="spotify-btn" target="_blank" href="https://open.spotify.com/track/6s78cU1Y8HnR6a7PTeWY5J">Open in Spotify</a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
